@@ -84,11 +84,12 @@ Save file format, `<name>.txt`:
 
 ---
 
+## Fixed
+- **A new player 1 used to skip player 2's name.** `cin >> skill` leaves the Enter key in the input, so player 2's `getline` read
+  an empty line and player 2 became "Unamed". `setupPlayerStats` now calls
+  `cin.ignore(numeric_limits<streamsize>::max(), '\n');` after reading the stats. This is the standard fix whenever `cin >>` is followed by `getline`.
+
 ## Known issues (left as is)
-- **A new player 1 skips player 2's name.** After player 1 types their stats with `cin >> skill`, the Enter key is left in the input.
-  Player 2's `getline` then reads an empty line, so player 2 becomes **"Unamed"**, and whatever you type next is read as stats.
-  Existing characters aren't affected. The usual fix is `cin.ignore(numeric_limits<streamsize>::max(), '\n');` after reading the
-  numbers.
 - **Draws when both reach exactly 0 HP.** The draw check only catches both players *below* 0. If both land on exactly 0 in the
   same round, player 2 is declared the winner.
 - **Typing a non-number for a stat** puts `cin` into an error state, and the stat prompts repeat without waiting for input.
