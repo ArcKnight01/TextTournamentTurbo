@@ -161,6 +161,8 @@ void setupPlayerStats(string& name, int& str, int& def, int& armor, int& skill, 
                 cout << "You used too many points!" << endl;
             }
         }
+        // cin >> leaves the Enter key in the input; skip it so the next getline (player 2's name) isn't empty
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 }
 
