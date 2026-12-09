@@ -149,7 +149,3 @@ TextTournamentTurbo/
 ## Authors and Contributors
 
 - [Aidan Carrier](https://github.com/ArcKnight01): Author.
-
-## Notes
-
-- The README from before the coding-standards reformat is kept as [`README_OLD.md`](README_OLD.md).
